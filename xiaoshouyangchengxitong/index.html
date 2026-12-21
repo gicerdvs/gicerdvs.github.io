@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小受养成系统敏感度_角色成长数值解析_互动叙事设定指南</title>
+<meta name="description" content="小受养成系统敏感度专题，解析养成系统里的敏感度数值、成长曲线、事件触发与剧情分支，帮助创作者搭建可信可玩的人物养成设定框架。">
+<meta name="keywords" content="小受养成系统,敏感度,角色养成,数值设计,互动叙事,剧情分支">
+<meta name="theme-color" content="#5b4b8a">
+<link rel="canonical" href="https://example.com/xiaoshou-yangcheng-xitong-mingandu">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "小受养成系统敏感度",
+  "url": "https://example.com/xiaoshou-yangcheng-xitong-mingandu",
+  "description": "小受养成系统敏感度专题站，系统讲解敏感度数值设定、成长曲线、事件触发与剧情分支设计。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "小受养成系统敏感度",
+    "url": "https://example.com/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#5b4b8a;
+  --brand-2:#7c6bb0;
+  --brand-3:#a996d8;
+  --accent:#d2648a;
+  --ink:#241f33;
+  --ink-2:#4b445e;
+  --muted:#6d6784;
+  --bg:#f6f4fb;
+  --bg-2:#efecf7;
+  --card:#ffffff;
+  --line:#dcd6ec;
+  --shadow:0 10px 30px rgba(45,35,80,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#f8f6fd 0%,#f2effa 40%,#f7f5fc 100%);
+  line-height:1.8;
+  font-size:clamp(15px,.9rem + .25vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-3);color:#fff}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(12px);
+  background:rgba(248,246,253,.86);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;
+  padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;justify-content:space-between;
+}
+.logo{
+  font-weight:800;letter-spacing:.04em;
+  font-size:clamp(1rem,.85rem + .5vw,1.25rem);
+  color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:700;
+  box-shadow:0 6px 16px rgba(91,75,138,.35);
+}
+.nav-toggle{
+  display:none;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand);
+  cursor:pointer;
+}
+.nav-toggle:hover{background:var(--bg-2)}
+.main-nav ul{
+  display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.92rem;color:var(--ink-2);transition:.2s;
+}
+.main-nav a:hover{background:var(--bg-2);color:var(--brand)}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{
+  max-width:1200px;margin:0 auto;padding:clamp(2rem,5vw,4rem) 1.2rem 2.5rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;
+}
+.hero-badge{
+  display:inline-block;font-size:.8rem;letter-spacing:.12em;
+  color:var(--brand);background:#e8e2f7;border-radius:999px;
+  padding:.25rem .85rem;margin-bottom:1rem;
+}
+h1{
+  font-size:clamp(1.75rem,1.2rem + 2.4vw,2.9rem);
+  line-height:1.3;margin:0 0 1rem;letter-spacing:.01em;
+}
+h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,#d9cff5 62%);
+}
+.hero p{color:var(--ink-2);margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;box-shadow:0 10px 22px rgba(91,75,138,.30)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(91,75,138,.38)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand)}
+.btn-ghost:hover{background:var(--bg-2);transform:translateY(-2px)}
+.hero-figure{
+  background:var(--card);border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.hero-figure figcaption{padding:.7rem 1rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;text-align:center;
+}
+.stat b{display:block;font-size:1.25rem;color:var(--brand)}
+.stat span{font-size:.78rem;color:var(--muted)}
+
+/* ---------- Sections ---------- */
+main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
+section{padding:clamp(2rem,4vw,3.4rem) 0;scroll-margin-top:80px}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head .eyebrow{
+  font-size:.78rem;letter-spacing:.18em;color:var(--accent);font-weight:700;
+}
+h2{
+  font-size:clamp(1.35rem,1.05rem + 1.2vw,1.95rem);
+  margin:.3rem 0 .6rem;line-height:1.35;
+}
+h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--brand)}
+.section-head p{color:var(--muted);margin:0}
+p{margin:0 0 1rem;color:var(--ink-2)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 4px 14px rgba(45,35,80,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(45,35,80,.13);border-color:var(--brand-3)}
+.card .tag{
+  display:inline-block;font-size:.74rem;color:var(--brand);background:#eee9fa;
+  padding:.15rem .6rem;border-radius:999px;margin-bottom:.7rem;
+}
+.card p:last-child{margin-bottom:0}
+.card figure{margin:0 0 1rem}
+.card figcaption{font-size:.78rem;color:var(--muted);margin-top:.4rem}
+
+/* ---------- Process / timeline ---------- */
+.timeline{position:relative;padding-left:1.6rem;margin-top:1rem}
+.timeline::before{
+  content:"";position:absolute;left:.42rem;top:.3rem;bottom:.3rem;width:2px;
+  background:linear-gradient(180deg,var(--brand-3),var(--accent));
+}
+.timeline-item{position:relative;padding:0 0 1.5rem 1rem}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.33rem;top:.55rem;width:12px;height:12px;
+  border-radius:50%;background:#fff;border:3px solid var(--brand);
+}
+.timeline-item h3{margin-bottom:.25rem}
+.timeline-item p{margin:0;color:var(--ink-2)}
+
+/* ---------- Filter ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-box{
+  flex:1 1 260px;min-width:0;position:relative;
+}
+.search-box input{
+  width:100%;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.92rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(169,150,216,.25);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem .95rem;border-radius:999px;font-size:.85rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-tip{
+  display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:var(--radius);
+  color:var(--muted);text-align:center;background:#fff;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list{display:grid;gap:.8rem}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:inherit;
+}
+.faq-q:hover{background:var(--bg-2)}
+.faq-q .sign{color:var(--brand);font-size:1.1rem;transition:transform .25s;flex:none}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.2rem;
+}
+.faq-item.open .faq-a{padding-bottom:1rem}
+.faq-a p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* ---------- Interaction widgets ---------- */
+.bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line);
+}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.35rem .8rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;
+  transition:.2s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand-3);color:var(--brand);background:var(--bg-2)}
+.act.liked{background:#fde9f0;border-color:#e9a7c2;color:#b8306a}
+.act.saved{background:#e9f4ff;border-color:#a9cbe9;color:#1f5f96}
+
+/* ---------- CTA / newsletter ---------- */
+.cta{
+  background:linear-gradient(135deg,#5b4b8a,#7c6bb0 55%,#c96d8f);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  box-shadow:0 20px 44px rgba(91,75,138,.28);
+}
+.cta h2{color:#fff;margin-top:0}
+.cta p{color:rgba(255,255,255,.88)}
+.cta form{display:grid;gap:.7rem}
+.cta input{
+  padding:.8rem 1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.92rem;
+}
+.cta input::placeholder{color:rgba(255,255,255,.72)}
+.cta input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.22)}
+.cta .btn{background:#fff;color:var(--brand);box-shadow:none}
+.cta .btn:hover{background:#f3eefe}
+.form-note{font-size:.78rem;color:rgba(255,255,255,.78);min-height:1.2em}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  border-top:1px solid var(--line);background:#f1eef9;
+  padding:2.2rem 1.2rem 2.6rem;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;
+}
+.footer-inner h4{font-size:.95rem;color:var(--brand);margin:0 0 .7rem}
+.footer-inner ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.footer-inner li{font-size:.86rem;color:var(--muted)}
+.footer-inner a:hover{color:var(--brand);text-decoration:underline}
+.footer-brand p{font-size:.86rem;color:var(--muted);margin-bottom:.6rem}
+.footer-bottom{
+  max-width:1200px;margin:1.6rem auto 0;padding-top:1rem;border-top:1px dashed var(--line);
+  font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* ---------- Toast & back to top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);
+  background:rgba(36,31,51,.94);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.86rem;opacity:0;pointer-events:none;transition:.28s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.05rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:80;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand);color:#fff}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:rgba(250,249,254,.98);border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(45,35,80,.12);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;padding:.6rem 1rem 1rem;gap:.15rem}
+  .main-nav a{padding:.6rem .8rem;border-radius:10px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#hero" aria-label="小受养成系统敏感度 首页">
+      <span class="logo-mark" aria-hidden="true">感</span>
+      <span>小受养成系统敏感度</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hero" class="active">首页</a></li>
+        <li><a href="#core">数值内核</a></li>
+        <li><a href="#curve">成长曲线</a></li>
+        <li><a href="#library">设定库</a></li>
+        <li><a href="#cases">实践案例</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入共创</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+    <div>
+      <span class="hero-badge">角色养成 · 数值设计 · 互动叙事</span>
+      <h1 id="hero-title"><span class="hl">小受养成系统敏感度</span>：把抽象的“感受”写进可信的数值框架</h1>
+      <p>很多人做养成系统时，卡在同一处：好感度能算，体力能算，唯独“敏感度”总像一团模糊的雾。其实敏感度并非玄学，它是一组可以被拆解、被记录、被回报的数。本专题围绕小受养成系统敏感度这一核心，给出一套自洽的变量结构、成长曲线、事件触发规则与分支写法，让每一次互动都有迹可循，也让玩家在长期陪伴中感知到人物的真实变化。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#core">查看数值内核</a>
+        <a class="btn btn-ghost" href="#library">浏览设定库</a>
+      </div>
+      <div class="hero-stats" aria-label="专题数据概览">
+        <div class="stat"><b>6</b><span>敏感度量纲</span></div>
+        <div class="stat"><b>120+</b><span>可复用设定条目</span></div>
+        <div class="stat"><b>4</b><span>典型成长阶段</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=60" width="900" height="600" alt="夜色中的星空山谷，象征小受养成系统敏感度在成长曲线中的渐进变化" loading="eager">
+      <figcaption>敏感度不是一次跳变，而是像星野渐亮般的连续过程。</figcaption>
+    </figure>
+  </section>
+
+  <!-- CORE -->
+  <section id="core" aria-labelledby="core-title">
+    <div class="section-head">
+      <span class="eyebrow">CORE MECHANICS</span>
+      <h2 id="core-title">一、敏感度的六条量纲：先分清它是什么，才好谈数值</h2>
+      <p>在成熟的小受养成系统敏感度设计中，单一数值从来不够用。真正稳定的做法，是把敏感度拆成彼此独立又互相牵动的几条量纲，各自有上限、有衰减、有触发条件，再在剧情里自然呈现。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="tag">触感阈值</span>
+        <h3>基础触发线</h3>
+        <p>记录角色对轻触、拥抱、牵手这类日常亲密行为的第一反应阈值。数值越低，细微接触越容易引起波澜；数值越高，则需要更强的刺激才会出现反应。它决定前期剧情里人物是否“迟钝”，也是玩家最先感知到变化的一项。</p>
+      </article>
+      <article class="card">
+        <span class="tag">情绪共振</span>
+        <h3>言语与情绪响应</h3>
+        <p>衡量角色对语气、称谓、承诺的反应强度。不同于触感阈值，情绪共振更多出现在对话场景，可通过关键台词累积。它让敏感度不再“只和肢体有关”，也让告白、争执、和好这些情节都有数值支撑。</p>
+      </article>
+      <article class="card">
+        <span class="tag">积累速率</span>
+        <h3>增长斜率</h3>
+        <p>决定每次互动带来的敏感度提升幅度。斜率过高会让角色迅速“满值”，剧情失去余地；斜率过低则玩家长期看不到反馈。通常建议前期放缓、中期加速、后期再以高阈值重新拉开节奏。</p>
+      </article>
+      <article class="card">
+        <span class="tag">自愈衰减</span>
+        <h3>冷却与回落</h3>
+        <p>角色不会永久停在高位。设计合理的衰减率，能让人物在隔日、隔周后回到一个相对平稳的状态，避免反复刷同一条事件。衰减本身也是叙事的一部分，可以写成“他花了几天才平复”。</p>
+      </article>
+      <article class="card">
+        <span class="tag">表现张力</span>
+        <h3>外显强度</h3>
+        <p>同一个敏感度数值，在不同角色身上会有不同外显：有人脸红、有人沉默、有人用玩笑遮掩。表现张力负责把内部数值映射到文本与立绘表现上，是玩家真正“看到”的那一层。</p>
+      </article>
+      <article class="card">
+        <span class="tag">溢出风险</span>
+        <h3>高位代价</h3>
+        <p>当敏感度长期处于高位，需要付出代价：注意力涣散、回避交流、情绪波动。合理的溢出机制让高位不是纯收益，玩家因此需要在推进与休整之间做选择，养成才有张力。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CURVE -->
+  <section id="curve" aria-labelledby="curve-title">
+    <div class="section-head">
+      <span class="eyebrow">GROWTH CURVE</span>
+      <h2 id="curve-title">二、四阶段成长曲线：从小受养成系统敏感度的起步到收束</h2>
+      <p>把敏感度写成一条平滑上升的直线，是最容易犯的错误。真实的养成曲线应当有停滞、有跃迁、有回落，也要有足够长的过渡段。下面这条四阶段结构，被不少互动叙事作品采用，因为它兼顾了可玩性与可读性。</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>阶段一 · 试探期（0–25）</h3>
+        <p>角色对亲密行为保持距离，敏感度增长缓慢，几乎没有外显。玩家做的事很朴素：记住喜好、不越界、在对的时机说对的话。此阶段的关键是让玩家建立“观察—判断—行动”的节奏，而不是急于刷数值。</p>
+      </div>
+      <div class="timeline-item">
+        <h3>阶段二 · 松动期（26–55）</h3>
+        <p>阈值开始下降，一次牵手就可能让数值明显上升。此时应当加入“回看”机制，让玩家能对比角色前后语气的差异。小受养成系统敏感度在这里第一次展现它的意义：不是更强，而是更愿意表达。</p>
+      </div>
+      <div class="timeline-item">
+        <h3>阶段三 · 跃迁期（56–80）</h3>
+        <p>成长斜率提高，单次事件可带来大幅变化，同时溢出风险开始出现。角色的外显表现明显增强，回避与依赖交替出现。设计上可在此加入分支选择，让玩家决定是继续推进还是先稳定状态。</p>
+      </div>
+      <div class="timeline-item">
+        <h3>阶段四 · 收束期（81–100）</h3>
+        <p>数值高位但增长趋缓，重心从“提升”转向“维持与理解”。结局分支通常在此展开：是让角色学会表达，还是让他仍然停留在依赖里。收束期的写法，往往决定整部作品给人的余味。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library" aria-labelledby="library-title">
+    <div class="section-head">
+      <span class="eyebrow">SETTING LIBRARY</span>
+      <h2 id="library-title">三、设定库：可检索、可筛选的敏感度条目</h2>
+      <p>下面收录了可直接套用的设定条目，涵盖事件、表现与规则三类。你可以用关键词搜索，也可以按类别筛选；每条都注明了适用阶段与推荐数值区间，便于对照自己的系统做调整。</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <label for="libSearch" class="visually-hidden" style="position:absolute;left:-9999px">搜索设定条目</label>
+        <input id="libSearch" type="search" placeholder="搜索：牵手、称呼、冷却、阈值…">
+      </div>
+      <div class="chips" role="tablist" aria-label="设定类别筛选">
+        <button class="chip active" data-cat="全部" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-cat="事件" role="tab" aria-selected="false">事件</button>
+        <button class="chip" data-cat="表现" role="tab" aria-selected="false">表现</button>
+        <button class="chip" data-cat="规则" role="tab" aria-selected="false">规则</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="libGrid">
+      <article class="card lib-item" data-cat="事件" data-stage="松动期">
+        <span class="tag">事件 · 松动期</span>
+        <h3>雨夜共伞</h3>
+        <p>角色在雨中共用一把伞，肩膀相贴。这是敏感度量纲中触感阈值最经典的一次温和测试：数值 +3 至 +5，但要求此前已有两次以上的正面互动作为前置。若前置不足，则改为回避事件，反而小幅回落。</p>
+      </article>
+      <article class="card lib-item" data-cat="事件" data-stage="跃迁期">
+        <span class="tag">事件 · 跃迁期</span>
+        <h3>深夜的坦白</h3>
+        <p>角色主动说出不安。此事件主要作用于情绪共振，单次增幅可达 +8 至 +12，但会显著提高溢出风险。建议搭配一次“冷却对话”作为后续，让玩家有机会把状态拉回来。</p>
+      </article>
+      <article class="card lib-item" data-cat="表现" data-stage="试探期">
+        <span class="tag">表现 · 试探期</span>
+        <h3>被碰到的瞬间停顿</h3>
+        <p>外显张力最克制的一种写法：不写脸红，只写动作停半拍。适合 0–25 区间使用，既保留敏感度存在的暗示，又不让角色显得过于情绪化，为后续变化留下对比空间。</p>
+      </article>
+      <article class="card lib-item" data-cat="表现" data-stage="收束期">
+        <span class="tag">表现 · 收束期</span>
+        <h3>主动靠近与确认</h3>
+        <p>角色第一次主动确认彼此距离，是高敏感度下的成熟表现。文本重点从“被动反应”转向“主动表达”，让玩家感受到数值背后的成长，而不是单纯的数值堆积。</p>
+      </article>
+      <article class="card lib-item" data-cat="规则" data-stage="通用">
+        <span class="tag">规则 · 通用</span>
+        <h3>每日衰减公式</h3>
+        <p>建议采用“每日回落 2% 且不低于前一阶段下限”的写法。斜率固定，易于调试；下限保护则避免玩家离开一段时间后角色“回到原点”，造成挫败感。</p>
+      </article>
+      <article class="card lib-item" data-cat="规则" data-stage="跃迁期">
+        <span class="tag">规则 · 跃迁期</span>
+        <h3>高位溢出阈值</h3>
+        <p>当敏感度连续三天高于 78，触发溢出事件。溢出不该是惩罚，而是一次提醒：玩家应当放慢节奏、更换互动方式，或者进入一段安静的日常。小受养成系统敏感度的趣味，往往就藏在这种取舍里。</p>
+      </article>
+    </div>
+    <p class="empty-tip" id="emptyTip">没有找到匹配的条目，试试更短的关键词，或切换类别筛选。</p>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="section-head">
+      <span class="eyebrow">FIELD NOTES</span>
+      <h2 id="cases-title">四、实践案例：三个可对照的敏感度写法</h2>
+      <p>同样的数值框架，落到具体文本时会有截然不同的质感。以下三段写法对应不同阶段与不同设计取向，可作为改写时的参照。每段下方都可以点赞或收藏，方便你回头对照。</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card case-item">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=60" width="800" height="520" alt="晨雾笼罩的树林，对应小受养成系统敏感度试探期的克制氛围" loading="lazy">
+          <figcaption>试探期的文字应当像晨雾，看得见轮廓，看不清细节。</figcaption>
+        </figure>
+        <span class="tag">写法 A · 克制型</span>
+        <h3>只写停顿，不写心跳</h3>
+        <p>“他把手收回去，指尖在袖口蹭了一下，然后像什么都没发生一样继续说话。”这种写法把敏感度藏进动作细节，玩家需要自己读出来。它适合试探期，也适合那些希望角色保持内敛的设定。</p>
+        <div class="bar">
+          <button class="act like-btn" data-base="128">♡ 点赞 <span class="num">128</span></button>
+          <button class="act save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card case-item">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" width="800" height="520" alt="傍晚湖面与远山，对应小受养成系统敏感度跃迁期的情绪波动" loading="lazy">
+          <figcaption>跃迁期的情绪像湖面起风，变化来得快，也会留下波纹。</figcaption>
+        </figure>
+        <span class="tag">写法 B · 外放型</span>
+        <h3>让数值直接进入台词</h3>
+        <p>“你别再靠过来了，我最近有点跟不上。”角色自己说出极限，情绪共振与外显张力同时拉满。这种写法反馈强烈、玩家感知明确，但需要配合衰减机制，否则角色会一直停在情绪高位。</p>
+        <div class="bar">
+          <button class="act like-btn" data-base="96">♡ 点赞 <span class="num">96</span></button>
+          <button class="act save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card case-item">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=60" width="800" height="520" alt="阳光穿透林间，对应小受养成系统敏感度收束期的稳定与理解" loading="lazy">
+          <figcaption>收束期追求的是稳定感，而不是新的峰值。</figcaption>
+        </figure>
+        <span class="tag">写法 C · 对话型</span>
+        <h3>用选择代替叙述</h3>
+        <p>玩家面对两个选项：先退一步让他缓一缓，还是轻声道歉然后等他回来。两条路都通向同一结局，但角色对玩家的依赖程度不同。小受养成系统敏感度在这里从数值变成关系的质感。</p>
+        <div class="bar">
+          <button class="act like-btn" data-base="154">♡ 点赞 <span class="num">154</span></button>
+          <button class="act save-btn">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card case-item">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=60" width="800" height="520" alt="高处俯瞰的山脊线，对应小受养成系统敏感度高位溢出的风险与取舍" loading="lazy">
+          <figcaption>高位不是终点，而是需要重新安排节奏的节点。</figcaption>
+        </figure>
+        <span class="tag">写法 D · 风险管理型</span>
+        <h3>把溢出写成一次休息</h3>
+        <p>连续几次高强度互动后，剧情主动让角色“失联一天”。第二天他回来了，敏感度回落，语气却比之前更坦诚。这种写法让溢出机制服务于关系推进，也让玩家理解：克制本身就是一种表达。</p>
+        <div class="bar">
+          <button class="act like-btn" data-base="67">♡ 点赞 <span class="num">67</span></button>
+          <button class="act save-btn">☆ 收藏</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">五、常见问题：关于敏感度数值的十个细节</h2>
+      <p>以下问题整理自实际测试与创作讨论，点击可展开查看回答。</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">敏感度一定要做成 0–100 吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不必。0–100 只是便于阅读。你也可以采用 0–10 的粗粒度，或用五个等级代替数字。关键是内部逻辑一致：谁能触发、触发后涨多少、怎样回落，说清楚就能跑起来。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么不建议只做一条敏感度数值？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>单条数值会把所有互动压成同一种反馈，很快失去层次。拆成触感阈值、情绪共振、积累速率等量纲后，不同事件可以作用于不同维度，玩家的选择才真正有意义。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">玩家会不会为了刷数值而忽略剧情？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>会有这种倾向，所以需要加入衰减、前置条件和溢出代价。让重复刷同一事件收益递减，同时把关键文本放在“第一次”和“改变之后”，玩家自然会转向探索。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">敏感度和好感度是同一回事吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不是。好感度偏向关系定位，敏感度偏向反应强度。一个人可以很信任你但依然迟钝，也可以对陌生人异常敏锐却不亲近。两条线分开设计，人物会更立体。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">写文本时要不要直接出现数值？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以给玩家一个可选的数值面板，但正文尽量不要报数。用动作、语气、停顿代替数字，会让角色更像活人。数值留给系统层，文本留给感受层。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">衰减速度应该怎样调？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>先定一个目标：玩家离开三天回来，角色应仍保留大致一半的成长。以此为基准去设每日回落比例，再通过测试调整。太快的衰减会让努力作废，太慢则让人物状态僵住。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="cta">
+      <div>
+        <h2 id="join-title">六、加入共创：把你的敏感度设定交给测试者</h2>
+        <p>如果你正在打磨一套小受养成系统敏感度方案，欢迎投稿数值表、事件片段或分支脚本。我们会保留作者署名，并把有价值的设定整理进设定库，让更多人看到。订阅更新后，每月会收到一份新条目与调整建议。</p>
+      </div>
+      <form id="joinForm" novalidate>
+        <label for="joinEmail" style="position:absolute;left:-9999px">邮箱地址</label>
+        <input id="joinEmail" type="email" placeholder="留下你的邮箱，接收更新" required>
+        <button class="btn" type="submit">订阅更新</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>小受养成系统敏感度</h4>
+      <p>专注角色养成数值与互动叙事设计的专题站，持续更新敏感度量纲、成长曲线、事件库与分支写法，帮助创作者把人物写得更可信。</p>
+      <p>内容更新日期：2026 年 12 月 3 日</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#core">数值内核</a></li>
+        <li><a href="#curve">成长曲线</a></li>
+        <li><a href="#library">设定库</a></li>
+        <li><a href="#cases">实践案例</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>相关专题</h4>
+      <ul>
+        <li>角色养成数值校准</li>
+        <li>互动叙事分支设计</li>
+        <li>敏感度阈值与衰减</li>
+        <li>事件触发条件写法</li>
+        <li>高位溢出的代价设计</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 小受养成系统敏感度 · 内容为虚构示例，仅作设定参考</span>
+    <span>响应式布局 · 语义化结构 · 无追踪脚本</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- 导航高亮（滚动） ---------- */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var idx = sections.indexOf(en.target);
+          if(idx > -1) navLinks[idx].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------- 设定库：搜索 + 类别筛选 ---------- */
+  var libItems = Array.prototype.slice.call(document.querySelectorAll('.lib-item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('libSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = '全部';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    libItems.forEach(function(item){
+      var catOk = (currentCat === '全部') || (item.getAttribute('data-cat') === currentCat);
+      var text = item.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        numEl.textContent = String(n - 1);
+        btn.firstChild.nodeValue = '♡ 点赞 ';
+      } else {
+        btn.classList.add('liked');
+        numEl.textContent = String(n + 1);
+        btn.firstChild.nodeValue = '♥ 已赞 ';
+        showToast('已为这段写法点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 24) + 'px' : '0px';
+    });
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var joinForm = document.getElementById('joinForm');
+  var joinEmail = document.getElementById('joinEmail');
+  var formNote = document.getElementById('formNote');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (joinEmail.value || '').trim();
+    if(!val || val.indexOf('@') < 1 || val.indexOf('.') < 0){
+      formNote.textContent = '请输入有效的邮箱地址，例如 name@example.com。';
+      joinEmail.focus();
+      return;
+    }
+    formNote.textContent = '订阅成功，更新会发送到 ' + val + '。';
+    joinEmail.value = '';
+    showToast('订阅成功，感谢加入共创');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
